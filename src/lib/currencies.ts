@@ -92,4 +92,4 @@ export function defaultRows(known: Set<string>): string[] {
 }
 
 /** Fallback order for currencies never picked: the default rows first, then widely used ones. */
-export const POPULAR = ['USD', 'EUR', 'GBP', 'CNY', 'JPY', 'CHF', 'CAD', 'AUD', 'INR', 'TRY', 'AED', 'RUB', 'KZT', 'UAH', 'PLN', 'THB', 'BRL', 'MXN', 'KRW', 'SGD'];
+export const POPULAR = ['USD', 'EUR', 'JPY', 'GBP', 'CNY', 'AUD', 'CAD', 'CHF', 'HKD', 'SGD', 'SEK', 'KRW', 'NOK', 'NZD', 'INR', 'MXN', 'TWD', 'ZAR', 'BRL', 'DKK'];
