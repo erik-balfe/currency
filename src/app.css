@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-key: var(--key);
+  --color-key2: var(--key2);
+  --color-sheet: var(--sheet);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+}
+
+:root {
+  --bg: #fff; --fg: #0b0b0c; --mut: #6e6e73; --line: #ececee; --acc: #3a5bff; --on-acc: #fff;
+  --key: #f2f2f4; --key2: #e3e3e8; --sheet: #fff; --warn: #a35c00; --danger: #c4281c;
+  --toast-bg: #0b0b0c; --toast-fg: #fff; --destructive: #d70015;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000; --fg: #f5f5f7; --mut: #8b8b92; --line: #1e1e22; --acc: #8299ff; --on-acc: #000;
+    --key: #161618; --key2: #2a2a2f; --sheet: #0e0e10; --warn: #e8a13c; --danger: #ff6b60;
+    --toast-bg: #f5f5f7; --toast-fg: #000; --destructive: #d70015;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000; --fg: #f5f5f7; --mut: #8b8b92; --line: #1e1e22; --acc: #8299ff; --on-acc: #000;
+  --key: #161618; --key2: #2a2a2f; --sheet: #0e0e10; --warn: #e8a13c; --danger: #ff6b60;
+  --toast-bg: #f5f5f7; --toast-fg: #000; --destructive: #d70015;
+  color-scheme: dark;
+}
+
+@layer base {
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    position: fixed; inset: 0;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  input, select, textarea {
+    -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; touch-action: auto;
+    font: inherit; font-size: 16px; color: inherit;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  img, a { -webkit-user-drag: none; }
+  :root[data-select="1"] [data-text] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+}
+
+@layer components {
+  .scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  .keypad, .keypad * { touch-action: none; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .press { transition: background-color .08s, scale .08s, opacity .08s; }
+  .press.down { background-color: var(--key); }
+  .caret { display: inline-block; width: 3px; height: .86em; background: var(--acc); vertical-align: -.08em; margin-left: 3px; border-radius: 2px; animation: blink 1.05s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .field { width: 100%; height: 44px; border-radius: 12px; border: 0; background: var(--key); padding: 0 14px; outline: none; }
+  .field:focus { box-shadow: 0 0 0 2px var(--acc); }
+  .seg { display: flex; background: var(--key); border-radius: 10px; padding: 2px; gap: 2px; }
+  .seg button { flex: 1; height: 34px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+  .seg button.on { background: var(--sheet); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+  .safe-x { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .caret { animation: none; }
+}
