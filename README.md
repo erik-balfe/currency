@@ -41,3 +41,7 @@ npm test             # Playwright, iPhone emulation (CHROME=/path/to/chrome to u
 ```
 
 Svelte 5, Tailwind CSS 4, Vite. The output in `dist/` is static and can be hosted anywhere over HTTPS; all paths are relative, so it also works from a subpath. `.github/workflows/pages.yml` builds and deploys it to GitHub Pages on every push to `main`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
